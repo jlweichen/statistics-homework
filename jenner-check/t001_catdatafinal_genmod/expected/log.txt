@@ -1,0 +1,205 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          data crabby;
+4          input sat color spine count;
+5          if color = 1 then colorcond = 1;
+6          if color = 2 then colorcond = 1;
+7          if color = 3 then colorcond = 2;
+8          if color = 4 then colorcond = 2;
+9          if spine = 1 then spinecond = 1;
+10         if spine = 2 then spinecond = 1;
+11         if spine = 3 then spinecond = 2;
+12         color = color-1;
+13         * interaction term;
+14         interact = color* spine;
+15         cards;
+40         ;
+
+NOTE: The data set WORK.CRABBY has 24 observations and 7 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+41         * just color;
+42         proc genmod descending;
+43         freq count;
+44         model sat = color /dist = bin link = logit obstats type3 lrci covb;
+45         run;
+NOTE: PROC GENMOD is modeling the probability that sat='1'. One way to change this to model the probability that sat='0' is to specify the DESCENDING option in the PROC statement.
+NOTE: The Pearson chi-square and deviance are not computed since the AGGREGATE option is not specified.
+NOTE: Algorithm converged.
+NOTE: The scale parameter was held fixed.
+NOTE: PROC GENMOD iterated until a Newton-Raphson step changed no estimate by 1E-10. SAS 9.4 stops earlier by default
+      (CONVERGE=1E-4). Results can differ from SAS 9.4 in the trailing digits. JNUMERIC=SAS94 uses the documented SAS
+      9.4 method, or the closest reconstruction of it, for the stopping point of the fit; this has not been confirmed
+      against SAS 9.4 output.
+NOTE: PROCEDURE GENMOD used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+46         * just spine;
+47         proc genmod descending;
+48         freq count;
+49         model sat = spine /dist = bin link = logit obstats type3 lrci covb;
+50         run;
+NOTE: PROC GENMOD is modeling the probability that sat='1'. One way to change this to model the probability that sat='0' is to specify the DESCENDING option in the PROC statement.
+NOTE: The Pearson chi-square and deviance are not computed since the AGGREGATE option is not specified.
+NOTE: Algorithm converged.
+NOTE: The scale parameter was held fixed.
+NOTE: PROC GENMOD iterated until a Newton-Raphson step changed no estimate by 1E-10. SAS 9.4 stops earlier by default
+      (CONVERGE=1E-4). Results can differ from SAS 9.4 in the trailing digits. JNUMERIC=SAS94 uses the documented SAS
+      9.4 method, or the closest reconstruction of it, for the stopping point of the fit; this has not been confirmed
+      against SAS 9.4 output.
+NOTE: PROCEDURE GENMOD used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+51         * this model uses continuous spine and color;
+52         * very vanilla;
+53         proc genmod descending;
+54         freq count;
+55         model sat = color spine/dist = bin link = logit obstats type3 lrci covb;
+56         run;
+NOTE: PROC GENMOD is modeling the probability that sat='1'. One way to change this to model the probability that sat='0' is to specify the DESCENDING option in the PROC statement.
+NOTE: The Pearson chi-square and deviance are not computed since the AGGREGATE option is not specified.
+NOTE: Algorithm converged.
+NOTE: The scale parameter was held fixed.
+NOTE: PROC GENMOD iterated until a Newton-Raphson step changed no estimate by 1E-10. SAS 9.4 stops earlier by default
+      (CONVERGE=1E-4). Results can differ from SAS 9.4 in the trailing digits. JNUMERIC=SAS94 uses the documented SAS
+      9.4 method, or the closest reconstruction of it, for the stopping point of the fit; this has not been confirmed
+      against SAS 9.4 output.
+NOTE: PROCEDURE GENMOD used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+57         * this model has the condensed spine categories;
+58         proc genmod descending;
+59         freq count;
+60         model sat = color spinecond /dist = bin link = logit type3 lrci covb;
+61         run;
+NOTE: PROC GENMOD is modeling the probability that sat='1'. One way to change this to model the probability that sat='0' is to specify the DESCENDING option in the PROC statement.
+NOTE: The Pearson chi-square and deviance are not computed since the AGGREGATE option is not specified.
+NOTE: Algorithm converged.
+NOTE: The scale parameter was held fixed.
+NOTE: PROC GENMOD iterated until a Newton-Raphson step changed no estimate by 1E-10. SAS 9.4 stops earlier by default
+      (CONVERGE=1E-4). Results can differ from SAS 9.4 in the trailing digits. JNUMERIC=SAS94 uses the documented SAS
+      9.4 method, or the closest reconstruction of it, for the stopping point of the fit; this has not been confirmed
+      against SAS 9.4 output.
+NOTE: PROCEDURE GENMOD used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+62         * this model has the condensed color categories;
+63         proc genmod descending;
+64         freq count;
+65         model sat = colorcond spine /dist = bin link = logit type3 lrci covb;
+66         run;
+NOTE: PROC GENMOD is modeling the probability that sat='1'. One way to change this to model the probability that sat='0' is to specify the DESCENDING option in the PROC statement.
+NOTE: The Pearson chi-square and deviance are not computed since the AGGREGATE option is not specified.
+NOTE: Algorithm converged.
+NOTE: The scale parameter was held fixed.
+NOTE: PROC GENMOD iterated until a Newton-Raphson step changed no estimate by 1E-10. SAS 9.4 stops earlier by default
+      (CONVERGE=1E-4). Results can differ from SAS 9.4 in the trailing digits. JNUMERIC=SAS94 uses the documented SAS
+      9.4 method, or the closest reconstruction of it, for the stopping point of the fit; this has not been confirmed
+      against SAS 9.4 output.
+NOTE: PROCEDURE GENMOD used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+67         * this model used the interaction term;
+68         proc genmod descending;
+69         freq count;
+70         model sat = color spine interact /dist = bin link = logit type3 lrci covb;
+71         run;
+NOTE: PROC GENMOD is modeling the probability that sat='1'. One way to change this to model the probability that sat='0' is to specify the DESCENDING option in the PROC statement.
+NOTE: The Pearson chi-square and deviance are not computed since the AGGREGATE option is not specified.
+NOTE: Algorithm converged.
+NOTE: The scale parameter was held fixed.
+NOTE: PROC GENMOD iterated until a Newton-Raphson step changed no estimate by 1E-10. SAS 9.4 stops earlier by default
+      (CONVERGE=1E-4). Results can differ from SAS 9.4 in the trailing digits. JNUMERIC=SAS94 uses the documented SAS
+      9.4 method, or the closest reconstruction of it, for the stopping point of the fit; this has not been confirmed
+      against SAS 9.4 output.
+NOTE: PROCEDURE GENMOD used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+72         * this model has the color as a qualitative var;
+73         proc genmod descending;
+74         freq count;
+75         class color;
+76         freq count;
+77         model sat = color spine /dist = bin link = logit type3 lrci covb;
+78         run;
+NOTE: PROC GENMOD is modeling the probability that sat='1'. One way to change this to model the probability that sat='0' is to specify the DESCENDING option in the PROC statement.
+NOTE: The Pearson chi-square and deviance are not computed since the AGGREGATE option is not specified.
+NOTE: Algorithm converged.
+NOTE: The scale parameter was held fixed.
+NOTE: PROC GENMOD iterated until a Newton-Raphson step changed no estimate by 1E-10. SAS 9.4 stops earlier by default
+      (CONVERGE=1E-4). Results can differ from SAS 9.4 in the trailing digits. JNUMERIC=SAS94 uses the documented SAS
+      9.4 method, or the closest reconstruction of it, for the stopping point of the fit; this has not been confirmed
+      against SAS 9.4 output.
+NOTE: PROCEDURE GENMOD used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+79         * this model has the spine as a qualitative var;
+80         proc genmod descending;
+81         freq count;
+82         class spine;
+83         model sat = color spine /dist = bin link = logit type3 lrci covb;
+84         run;
+NOTE: PROC GENMOD is modeling the probability that sat='1'. One way to change this to model the probability that sat='0' is to specify the DESCENDING option in the PROC statement.
+NOTE: The Pearson chi-square and deviance are not computed since the AGGREGATE option is not specified.
+NOTE: Algorithm converged.
+NOTE: The scale parameter was held fixed.
+NOTE: PROC GENMOD iterated until a Newton-Raphson step changed no estimate by 1E-10. SAS 9.4 stops earlier by default
+      (CONVERGE=1E-4). Results can differ from SAS 9.4 in the trailing digits. JNUMERIC=SAS94 uses the documented SAS
+      9.4 method, or the closest reconstruction of it, for the stopping point of the fit; this has not been confirmed
+      against SAS 9.4 output.
+NOTE: PROCEDURE GENMOD used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+85         * this model has the color and spine as a qualitative vars;
+86         proc genmod descending;
+87         freq count;
+88         class spine color;
+89         model sat = color spine /dist = bin link = logit type3 lrci;
+90         run;
+NOTE: PROC GENMOD is modeling the probability that sat='1'. One way to change this to model the probability that sat='0' is to specify the DESCENDING option in the PROC statement.
+NOTE: The Pearson chi-square and deviance are not computed since the AGGREGATE option is not specified.
+NOTE: Algorithm converged.
+NOTE: The scale parameter was held fixed.
+NOTE: PROC GENMOD iterated until a Newton-Raphson step changed no estimate by 1E-10. SAS 9.4 stops earlier by default
+      (CONVERGE=1E-4). Results can differ from SAS 9.4 in the trailing digits. JNUMERIC=SAS94 uses the documented SAS
+      9.4 method, or the closest reconstruction of it, for the stopping point of the fit; this has not been confirmed
+      against SAS 9.4 output.
+NOTE: PROCEDURE GENMOD used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+91         * 2 x 2 x 2 table of color and spine;
+92         proc freq;
+93         weight count;
+94         tables sat*colorcond / chisq nopercent norow nocol;
+95         tables sat*spinecond / chisq nopercent norow nocol;
+96         tables sat*spinecond*colorcond / cmh chisq nopercent norow nocol;
+97         tables sat*spine*color /cmh chisq nopercent norow nocol;
+98         run;
+NOTE: There were 24 observations read from the data set WORK.CRABBY.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

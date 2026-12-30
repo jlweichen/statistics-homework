@@ -1,0 +1,127 @@
+                                        Problem A - Unmatched analysis of Guanza                                       1
+                                                                                09:39 Wednesday, December 30, 2026
+
+                                                   The FREQ Procedure
+
+                                                Table of guanza by case
+
+                                          guanza     case
+
+                                          Frequency|
+                                          Percent  |
+                                          Row Pct  |
+                                          Col Pct  |       0|       1|  Total
+                                          ---------+--------+--------+
+                                                 0 |     54 |      5 |     59
+                                                   |  54.55 |   5.05 |  59.60
+                                                   |  91.53 |   8.47 |
+                                                   |  72.00 |  20.83 |
+                                          ---------+--------+--------+
+                                                 1 |     21 |     19 |     40
+                                                   |  21.21 |  19.19 |  40.40
+                                                   |  52.50 |  47.50 |
+                                                   |  28.00 |  79.17 |
+                                          ---------+--------+--------+
+                                          Total          75       24       99
+                                                      75.76    24.24   100.00
+
+
+                                         Statistics for Table of guanza by case
+
+                                 Statistic                     DF       Value      Prob
+                                 ------------------------------------------------------
+                                 Chi-Square                     1     19.7683    <.0001
+                                 Likelihood Ratio Chi-Square    1     20.0674    <.0001
+                                 Continuity Adj. Chi-Square     1     17.7005    <.0001
+                                 Mantel-Haenszel Chi-Square     1     19.5686    <.0001
+                                 Phi Coefficient                       0.4469
+                                 Contingency Coefficient               0.4080
+                                 Cramer's V                            0.4469
+
+
+                                           Fisher's Exact Test
+                                           ----------------------------------
+                                           Cell (1,1) Frequency (F)        54
+                                           Left-sided Pr <= F          1.0000
+                                           Right-sided Pr >= F         <.0001
+
+                                           Table Probability (P)       <.0001
+                                           Two-sided Pr <= P           <.0001
+
+
+                                 Statistic                              Value       ASE
+                                 ------------------------------------------------------
+                                 Gamma                                 0.8143    0.0951
+                                 Kendall's Tau-b                       0.4469    0.0894
+                                 Stuart's Tau-c                        0.3759    0.0850
+
+                                 Somers' D C|R                         0.3903    0.0869
+                                 Somers' D R|C                         0.5117    0.0978
+
+                                 Pearson Correlation                   0.4469    0.0894
+                                 Spearman Correlation                  0.4469    0.0894
+
+                                 Lambda Asymmetric C|R                 0.0000    0.0000
+                                 Lambda Asymmetric R|C                 0.3500    0.0987
+                                 Lambda Symmetric                      0.2188    0.0594
+
+                                 Uncertainty Coefficient C|R           0.1830    0.0741
+                                 Uncertainty Coefficient R|C           0.1502    0.0632
+                                 Uncertainty Coefficient Symmetric     0.1650    0.0680
+
+
+                                             Odds Ratio and Relative Risks
+
+                           Statistic                        Value       95% Confidence Limits
+                           ------------------------------------------------------------------
+                           Odds Ratio                      9.7714        3.2313       29.5490
+                           Relative Risk (Column 1)        1.7433        1.2853        2.3646
+                           Relative Risk (Column 2)        0.1784        0.0726        0.4387
+
+                                                    Sample Size = 99
+
+
+                                     Problem B - Mantel-Haenszel analysis of Guanza                                    2
+                                                                                09:39 Wednesday, December 30, 2026
+
+                                                   The FREQ Procedure
+
+                                         Summary Statistics for guanza by case
+                                                 Controlling for strat
+
+                               Cochran-Mantel-Haenszel Statistics (Based on Table Scores)
+
+                            Statistic    Alternative Hypothesis    DF       Value      Prob
+                            ---------------------------------------------------------------
+                                1        Nonzero Correlation        1     18.6710    <.0001
+                                2        Row Mean Scores Differ     1     18.6710    <.0001
+                                3        General Association        1     18.6710    <.0001
+
+
+                                          Common Odds Ratio and Relative Risks
+
+                    Statistic                  Method                Value     95% Confidence Limits
+                    --------------------------------------------------------------------------------
+                    Odds Ratio                 Mantel-Haenszel     11.4615       2.9210      44.9732
+                                               Logit **             4.3142       1.8120      10.2714
+                    Relative Risk (Column 1)   Mantel-Haenszel      2.1477       1.3996       3.2956
+                                               Logit **             1.3401       1.0588       1.6963
+                    Relative Risk (Column 2)   Mantel-Haenszel      0.0872       0.0215       0.3544
+                                               Logit **             0.3758       0.2073       0.6814
+
+                            ** These logit estimators use a correction of 0.5 in every cell
+                                of those tables that contain a zero. Tables with a zero
+                                 row or a zero column are not included in computing the
+                                                   logit estimators.
+
+
+                                                  Breslow-Day Test for
+                                               Homogeneity of Odds Ratios
+
+                                      Chi-Square                          19.2165
+                                      DF                                       20
+                                      Pr > ChiSq                           0.5078
+
+
+                                                 Total Sample Size = 99
+

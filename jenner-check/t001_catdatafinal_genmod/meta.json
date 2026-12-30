@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_catdatafinal_genmod",
+  "source_file": "catdatafinal.sas",
+  "source_blob_sha": "df05f3ac9abc7e0fac6975a4caf0e482b722681a",
+  "source_commit": "dfce1d5367a37b8b6971ffc1200c9130dded1603",
+  "notes": "PROC GENMOD binomial/logit models and PROC FREQ CMH on the crab satellite table; script unmodified"
+}
