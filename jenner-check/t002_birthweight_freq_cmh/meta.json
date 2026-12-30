@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_birthweight_freq_cmh",
+  "source_file": "5-1B-AS3B_Q-E-Ghomework.sas",
+  "source_blob_sha": "ff70c28060a554e55308546585407db616f7c357",
+  "source_commit": "dfce1d5367a37b8b6971ffc1200c9130dded1603",
+  "notes": "smoking vs low birth weight PROC FREQ with CMH stratified by race; one terminating semicolon added after the cards block"
+}

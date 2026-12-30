@@ -1,0 +1,7 @@
+{
+  "bundle": "t003_casecontrol_freq_cmh",
+  "source_file": "myhw6.sas",
+  "source_blob_sha": "92b625917a236e63020ccffd37760af5fb24b8db",
+  "source_commit": "dfce1d5367a37b8b6971ffc1200c9130dded1603",
+  "notes": "case-control data step plus Problem A and B PROC FREQ; terminating semicolon added after the cards block; conditional-logistic problems omitted"
+}

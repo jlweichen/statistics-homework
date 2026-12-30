@@ -1,0 +1,354 @@
+                                   proc freq with mantel haenszel odds ratio estimate                                  1
+                                                                                09:39 Wednesday, December 30, 2026
+                                        smoking vs low birth weight unstratified
+
+                                                   The FREQ Procedure
+
+                                                Table of smoke by low_bt
+
+                                          smoke     low_bt
+
+                                          Frequency|
+                                          Row Pct  |       0|       1|  Total
+                                          ---------+--------+--------+
+                                                 0 |     22 |     29 |     51
+                                                   |  43.14 |  56.86 |
+                                          ---------+--------+--------+
+                                                 1 |     19 |     30 |     49
+                                                   |  38.78 |  61.22 |
+                                          ---------+--------+--------+
+                                          Total          41       59      100
+
+
+                                        Statistics for Table of smoke by low_bt
+
+                                 Statistic                     DF       Value      Prob
+                                 ------------------------------------------------------
+                                 Chi-Square                     1      0.1965    0.6575
+                                 Likelihood Ratio Chi-Square    1      0.1967    0.6574
+                                 Continuity Adj. Chi-Square     1      0.0576    0.8104
+                                 Mantel-Haenszel Chi-Square     1      0.1946    0.6591
+                                 Phi Coefficient                       0.0443
+                                 Contingency Coefficient               0.0443
+                                 Cramer's V                            0.0443
+
+
+                                           Fisher's Exact Test
+                                           ----------------------------------
+                                           Cell (1,1) Frequency (F)        22
+                                           Left-sided Pr <= F          0.7409
+                                           Right-sided Pr >= F         0.4054
+
+                                           Table Probability (P)       0.1463
+                                           Two-sided Pr <= P           0.6886
+
+
+                                 Statistic                              Value       ASE
+                                 ------------------------------------------------------
+                                 Gamma                                 0.0900    0.2020
+                                 Kendall's Tau-b                       0.0443    0.0999
+                                 Stuart's Tau-c                        0.0436    0.0982
+
+                                 Somers' D C|R                         0.0436    0.0983
+                                 Somers' D R|C                         0.0451    0.1015
+
+                                 Pearson Correlation                   0.0443    0.0999
+                                 Spearman Correlation                  0.0443    0.0999
+
+                                 Lambda Asymmetric C|R                 0.0000    0.0000
+                                 Lambda Asymmetric R|C                 0.0204    0.1552
+                                 Lambda Symmetric                      0.0111    0.0849
+
+                                 Uncertainty Coefficient C|R           0.0015    0.0065
+                                 Uncertainty Coefficient R|C           0.0014    0.0064
+                                 Uncertainty Coefficient Symmetric     0.0014    0.0065
+
+
+                                             Odds Ratio and Relative Risks
+
+                           Statistic                        Value       95% Confidence Limits
+                           ------------------------------------------------------------------
+                           Odds Ratio                      1.1978        0.5391        2.6613
+                           Relative Risk (Column 1)        1.1125        0.6937        1.7841
+                           Relative Risk (Column 2)        0.9288        0.6699        1.2877
+
+                                                   Sample Size = 100
+
+
+                                   proc freq with mantel haenszel odds ratio estimate                                  2
+                                                                                09:39 Wednesday, December 30, 2026
+                                     smoking vs low birth weight stratified by race
+
+                                                   The FREQ Procedure
+
+                                               Table 1 of smoke by low_bt
+                                                 Controlling for race=1
+
+                                          smoke     low_bt
+
+                                          Frequency|
+                                          Row Pct  |       0|       1|  Total
+                                          ---------+--------+--------+
+                                                 0 |      6 |      4 |     10
+                                                   |  60.00 |  40.00 |
+                                          ---------+--------+--------+
+                                                 1 |     16 |     19 |     35
+                                                   |  45.71 |  54.29 |
+                                          ---------+--------+--------+
+                                          Total          22       23       45
+
+                                       Statistics for Table 1 of smoke by low_bt
+                                                 Controlling for race=1
+
+                                 Statistic                     DF       Value      Prob
+                                 ------------------------------------------------------
+                                 Chi-Square                     1      0.6352    0.4254
+                                 Likelihood Ratio Chi-Square    1      0.6379    0.4245
+                                 Continuity Adj. Chi-Square     1      0.1922    0.6611
+                                 Mantel-Haenszel Chi-Square     1      0.6211    0.4306
+                                 Phi Coefficient                       0.1188
+                                 Contingency Coefficient               0.1180
+                                 Cramer's V                            0.1188
+
+                                  WARNING: 25% of the cells have expected counts less
+                                           than 5. Chi-Square may not be a valid test.
+
+
+                                           Fisher's Exact Test
+                                           ----------------------------------
+                                           Cell (1,1) Frequency (F)         6
+                                           Left-sided Pr <= F          0.8762
+                                           Right-sided Pr >= F         0.3309
+
+                                           Table Probability (P)       0.2071
+                                           Two-sided Pr <= P           0.4908
+
+
+                                 Statistic                              Value       ASE
+                                 ------------------------------------------------------
+                                 Gamma                                 0.2809    0.3359
+                                 Kendall's Tau-b                       0.1188    0.1471
+                                 Stuart's Tau-c                        0.0988    0.1235
+
+                                 Somers' D C|R                         0.1429    0.1763
+                                 Somers' D R|C                         0.0988    0.1235
+
+                                 Pearson Correlation                   0.1188    0.1471
+                                 Spearman Correlation                  0.1188    0.1471
+
+                                 Lambda Asymmetric C|R                 0.0909    0.1371
+                                 Lambda Asymmetric R|C                 0.0000    0.0000
+                                 Lambda Symmetric                      0.0625    0.0946
+
+                                 Uncertainty Coefficient C|R           0.0102    0.0255
+                                 Uncertainty Coefficient R|C           0.0134    0.0332
+                                 Uncertainty Coefficient Symmetric     0.0116    0.0288
+
+
+                                             Odds Ratio and Relative Risks
+
+                           Statistic                        Value       95% Confidence Limits
+                           ------------------------------------------------------------------
+                           Odds Ratio                      1.7812        0.4266        7.4381
+                           Relative Risk (Column 1)        1.3125        0.7049        2.4438
+                           Relative Risk (Column 2)        0.7368        0.3253        1.6692
+
+                                                    Sample Size = 45
+
+
+                                               Table 2 of smoke by low_bt
+                                                 Controlling for race=2
+
+                                          smoke     low_bt
+
+                                          Frequency|
+                                          Row Pct  |       0|       1|  Total
+                                          ---------+--------+--------+
+                                                 0 |      5 |      5 |     10
+                                                   |  50.00 |  50.00 |
+                                          ---------+--------+--------+
+                                                 1 |      3 |      6 |      9
+                                                   |  33.33 |  66.67 |
+                                          ---------+--------+--------+
+                                          Total           8       11       19
+
+                                       Statistics for Table 2 of smoke by low_bt
+                                                 Controlling for race=2
+
+                                 Statistic                     DF       Value      Prob
+                                 ------------------------------------------------------
+                                 Chi-Square                     1      0.5398    0.4625
+                                 Likelihood Ratio Chi-Square    1      0.5437    0.4609
+                                 Continuity Adj. Chi-Square     1      0.0726    0.7876
+                                 Mantel-Haenszel Chi-Square     1      0.5114    0.4745
+                                 Phi Coefficient                       0.1685
+                                 Contingency Coefficient               0.1662
+                                 Cramer's V                            0.1685
+
+                                  WARNING: 50% of the cells have expected counts less
+                                           than 5. Chi-Square may not be a valid test.
+
+
+                                           Fisher's Exact Test
+                                           ----------------------------------
+                                           Cell (1,1) Frequency (F)         5
+                                           Left-sided Pr <= F          0.8851
+                                           Right-sided Pr >= F         0.3950
+
+                                           Table Probability (P)       0.2801
+                                           Two-sided Pr <= P           0.6499
+
+
+                                 Statistic                              Value       ASE
+                                 ------------------------------------------------------
+                                 Gamma                                 0.3333    0.4216
+                                 Kendall's Tau-b                       0.1685    0.2252
+                                 Stuart's Tau-c                        0.1662    0.2223
+
+                                 Somers' D C|R                         0.1667    0.2229
+                                 Somers' D R|C                         0.1705    0.2277
+
+                                 Pearson Correlation                   0.1685    0.2252
+                                 Spearman Correlation                  0.1685    0.2252
+
+                                 Lambda Asymmetric C|R                 0.0000    0.3953
+                                 Lambda Asymmetric R|C                 0.1111    0.3474
+                                 Lambda Symmetric                      0.0588    0.3210
+
+                                 Uncertainty Coefficient C|R           0.0210    0.0565
+                                 Uncertainty Coefficient R|C           0.0207    0.0556
+                                 Uncertainty Coefficient Symmetric     0.0209    0.0561
+
+
+                                             Odds Ratio and Relative Risks
+
+                           Statistic                        Value       95% Confidence Limits
+                           ------------------------------------------------------------------
+                           Odds Ratio                      2.0000        0.3115       12.8396
+                           Relative Risk (Column 1)        1.5000        0.4931        4.5632
+                           Relative Risk (Column 2)        0.7500        0.3462        1.6247
+
+                                                    Sample Size = 19
+
+
+                                               Table 3 of smoke by low_bt
+                                                 Controlling for race=3
+
+                                          smoke     low_bt
+
+                                          Frequency|
+                                          Row Pct  |       0|       1|  Total
+                                          ---------+--------+--------+
+                                                 0 |     11 |     20 |     31
+                                                   |  35.48 |  64.52 |
+                                          ---------+--------+--------+
+                                                 1 |      0 |      5 |      5
+                                                   |   0.00 | 100.00 |
+                                          ---------+--------+--------+
+                                          Total          11       25       36
+
+                                       Statistics for Table 3 of smoke by low_bt
+                                                 Controlling for race=3
+
+                                 Statistic                     DF       Value      Prob
+                                 ------------------------------------------------------
+                                 Chi-Square                     1      2.5548    0.1100
+                                 Likelihood Ratio Chi-Square    1      3.9917    0.0457
+                                 Continuity Adj. Chi-Square     1      1.1562    0.2823
+                                 Mantel-Haenszel Chi-Square     1      2.4839    0.1150
+                                 Phi Coefficient                       0.2664
+                                 Contingency Coefficient               0.2574
+                                 Cramer's V                            0.2664
+
+                                  WARNING: 50% of the cells have expected counts less
+                                           than 5. Chi-Square may not be a valid test.
+
+
+                                           Fisher's Exact Test
+                                           ----------------------------------
+                                           Cell (1,1) Frequency (F)        11
+                                           Left-sided Pr <= F          1.0000
+                                           Right-sided Pr >= F         0.1409
+
+                                           Table Probability (P)       0.1409
+                                           Two-sided Pr <= P           0.2953
+
+
+                                 Statistic                              Value       ASE
+                                 ------------------------------------------------------
+                                 Gamma                                 1.0000    0.0000
+                                 Kendall's Tau-b                       0.2664    0.0692
+                                 Stuart's Tau-c                        0.1698    0.0720
+
+                                 Somers' D C|R                         0.3548    0.0859
+                                 Somers' D R|C                         0.2000    0.0800
+
+                                 Pearson Correlation                   0.2664    0.0692
+                                 Spearman Correlation                  0.2664    0.0692
+
+                                 Lambda Asymmetric C|R                 0.0000    0.0000
+                                 Lambda Asymmetric R|C                 0.0000    0.0000
+                                 Lambda Symmetric                      0.0000    0.0000
+
+                                 Uncertainty Coefficient C|R           0.0901    0.0403
+                                 Uncertainty Coefficient R|C           0.1376    0.0438
+                                 Uncertainty Coefficient Symmetric     0.1089    0.0406
+
+
+                                             Odds Ratio and Relative Risks
+
+                           Statistic                        Value       95% Confidence Limits
+                           ------------------------------------------------------------------
+                           Odds Ratio                           .             .             .
+                           Relative Risk (Column 1)             .             .             .
+                           Relative Risk (Column 2)        0.6452        0.4969        0.8376
+
+                                                    Sample Size = 36
+
+
+
+                                   proc freq with mantel haenszel odds ratio estimate                                  3
+                                                                                09:39 Wednesday, December 30, 2026
+                                     smoking vs low birth weight stratified by race
+
+                                                   The FREQ Procedure
+
+                                         Summary Statistics for smoke by low_bt
+                                                  Controlling for race
+
+                               Cochran-Mantel-Haenszel Statistics (Based on Table Scores)
+
+                            Statistic    Alternative Hypothesis    DF       Value      Prob
+                            ---------------------------------------------------------------
+                                1        Nonzero Correlation        1      2.8348    0.0922
+                                2        Row Mean Scores Differ     1      2.8348    0.0922
+                                3        General Association        1      2.8348    0.0922
+
+
+                                          Common Odds Ratio and Relative Risks
+
+                    Statistic                  Method                Value     95% Confidence Limits
+                    --------------------------------------------------------------------------------
+                    Odds Ratio                 Mantel-Haenszel      2.5501       0.8692       7.4813
+                                               Logit **             2.1631       0.7499       6.2395
+                    Relative Risk (Column 1)   Mantel-Haenszel      1.6677       0.9107       3.0541
+                                               Logit **             1.4174       0.8327       2.4129
+                    Relative Risk (Column 2)   Mantel-Haenszel      0.7066       0.4823       1.0352
+                                               Logit                0.6617       0.5222       0.8384
+
+                            ** These logit estimators use a correction of 0.5 in every cell
+                                of those tables that contain a zero. Tables with a zero
+                                 row or a zero column are not included in computing the
+                                                   logit estimators.
+
+
+                                                  Breslow-Day Test for
+                                               Homogeneity of Odds Ratios
+
+                                      Chi-Square                           1.3647
+                                      DF                                        2
+                                      Pr > ChiSq                           0.5054
+
+
+                                                Total Sample Size = 100
+

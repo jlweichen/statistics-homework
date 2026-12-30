@@ -1,0 +1,80 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          filename in 'C:\Documents and Settings\Administrator\Desktop\My Briefcase\Work 2003\Rutgers\Statistics\Classes\Biostatistics I\Week 11\Homework 6\ass6.txt';
+4          data one ;
+5
+6          input obs strat case educat sex guanza bmi sbp low_inc diet;
+7          cards;
+509        ;
+510
+511
+512
+
+NOTE: Jenner went to a new line when the INPUT statement reached past the end of a line.
+NOTE: The data set WORK.ONE has 99 observations and 10 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+513        data one;
+514        set one;
+515
+516        /**********************************************************
+517        Note- we need to create revcase for conditional logistic regression
+518              because sas expects
+519               Case = 0
+520               Control = 1
+521        ***********************************************************/
+522        revcase = 1-case;
+523
+524        /****************************************************************
+525        creating a variable for missing income.  This variable is needed
+526        to do problem F
+527        *****************************************************************/
+528
+529        if low_inc = . then miss_inc=1;
+530        else miss_inc = 0;
+531        /*
+532        proc print;
+533
+534        var obs strat case educat sex guanza bmi sbp low_inc diet;
+535        Title 'printout of the data set used';
+536        */
+537        /********************************************************
+538        Problem A - The Unmatched test of Guancho and Case
+539        ********************************************************/
+540        proc freq;
+
+NOTE: There were 99 observations read from the data set WORK.ONE.
+NOTE: The data set WORK.ONE has 99 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+541        tables guanza*case /chisq measures;
+542        Title 'Problem A - Unmatched analysis of Guanza';
+543
+544
+545        /********************************************************
+546        Problem B - The Mantel_Haenszel test of Guancho and Case
+547        ********************************************************/
+548        proc freq;
+NOTE: There were 99 observations read from the data set WORK.ONE.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+549        tables strat*guanza*case / noprint cmh;
+550        *note the noprint option was put in to supress printing of
+551         the ~147 case-control strata tables;
+552        Title 'Problem B - Mantel-Haenszel analysis of Guanza';
+NOTE: There were 99 observations read from the data set WORK.ONE.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
